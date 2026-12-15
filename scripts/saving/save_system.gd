@@ -81,28 +81,52 @@ func load_game(player: Node) -> bool:
 	last_error = "已讀取存檔。"
 	return true
 
+var restoring_checkpoint := false
+
 func restore_last_checkpoint(player: Node) -> bool:
-	var manager := get_tree().get_first_node_in_group("world_zone_manager")
-	if is_instance_valid(manager) and manager.has_method("recover_central_final_run") and bool(manager.call("recover_central_final_run", player)):
+	if restoring_checkpoint or not is_instance_valid(player):
+		return false
+	restoring_checkpoint = true
+	var manager := get_tree().get_first_node_in_group("world_zone_manager") as WorldZoneManager
+	if is_instance_valid(manager) and manager.recover_central_final_run(player):
 		revival_count += 1
+		restoring_checkpoint = false
 		last_error = "已在中央安全室復活，測驗進度保留。"
 		return true
 	var checkpoint := last_checkpoint_data.duplicate(true)
 	if checkpoint.is_empty():
-		checkpoint = _build_snapshot(player)
-	if not _apply_snapshot(player, checkpoint, true):
-		last_error = "無法讀取安全記錄點，已回到目前安全室。"
+		# A new game always registers its initial checkpoint when the player spawns.
+		restoring_checkpoint = false
+		last_error = "找不到安全記錄點。"
+		return false
+	if not _validate_snapshot(checkpoint):
+		restoring_checkpoint = false
+		last_error = "安全記錄點資料無效。"
+		return false
+	var player_data: Dictionary = checkpoint["player"]
+	var region_id := _infer_saved_region(checkpoint, manager.current_region_id if is_instance_valid(manager) else "")
+	if is_instance_valid(manager):
+		# Load and activate the checkpoint's district before applying its position.
+		# The player must remain collapsed until the asynchronous load finishes.
+		var restored: bool = await manager.restore_saved_location(region_id, _array_to_vector(player_data["position"]), float(player_data.get("rotation_y", 0.0)))
+		if not restored:
+			restoring_checkpoint = false
+			last_error = "安全記錄點所在區域載入失敗。"
+			return false
+	if not is_instance_valid(player) or not _apply_snapshot(player, checkpoint, true):
+		restoring_checkpoint = false
+		last_error = "無法套用安全記錄點。"
 		return false
 	revival_count += 1
 	checkpoint["revival_count"] = revival_count
 	checkpoint["save_history"] = save_history.duplicate(true)
 	last_checkpoint_data = checkpoint.duplicate(true)
-	if FileAccess.file_exists(_get_save_path()):
+	if bool(checkpoint.get("is_player_save", false)) and FileAccess.file_exists(_get_save_path()):
 		_write_save_data(checkpoint)
 	player.call("finish_san_collapse", 70)
+	restoring_checkpoint = false
 	last_error = "已返回最後的安全記錄點。"
 	return true
-
 func mark_pickup_collected(pickup_id: String) -> void:
 	if pickup_id.is_empty() or collected_pickup_ids.has(pickup_id):
 		return

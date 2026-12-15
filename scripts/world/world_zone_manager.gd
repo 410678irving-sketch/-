@@ -49,6 +49,7 @@ func _ready() -> void:
 	_build_transition_safety_ground()
 	_build_status_ui()
 	_build_route_guide()
+	current_region_id = "supermarket"
 	player = PLAYER_SCENE.instantiate() as CharacterBody3D
 	player.name = "Player"
 	player.position = Vector3(0.0, 0.05, 11.0)

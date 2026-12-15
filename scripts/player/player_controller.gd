@@ -665,8 +665,18 @@ func _on_san_depleted() -> void:
 	collapse_panel.visible = true
 	var fade := create_tween()
 	fade.tween_property(san_overlay, "color", Color(0.015, 0.008, 0.02, 0.92), 1.4)
-	fade.tween_callback(func(): get_node("/root/SaveSystem").call("restore_last_checkpoint", self))
+	fade.tween_callback(_restore_after_collapse)
 
+func _restore_after_collapse() -> void:
+	var saves := get_node("/root/SaveSystem") as GameSaveSystem
+	var restored: bool = await saves.restore_last_checkpoint(self)
+	if not restored:
+		# Keep the failure visible and allow a retry instead of leaving a frozen screen.
+		collapse_panel.visible = false
+		show_notice(String(saves.last_error) + " 請重試讀取存檔。")
+		san_collapsed = false
+		san_manager.reset_san(70)
+		san_overlay.color.a = 0.0
 func _toggle_map() -> void:
 	if san_collapsed or is_hiding:
 		return

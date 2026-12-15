@@ -99,7 +99,7 @@ func _run() -> void:
         return
 
     var prior_revivals := int(saves.get("revival_count"))
-    if not saves.restore_last_checkpoint(player):
+    if not await saves.restore_last_checkpoint(player):
         _fail("SAN 崩潰後無法返回已存記錄點")
         return
     if san.current_san != 70 or int(saves.get("revival_count")) != prior_revivals + 1 or not player.global_position.is_equal_approx(saved_position):
