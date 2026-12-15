@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/supermarket_environment.gd" id="1_environment"]
+
+[node name="OutdoorZone" type="Node3D"]
+script = ExtResource("1_environment")
+managed_zone = true
+city_street_only = true

@@ -1,0 +1,98 @@
+project_id: equation-beyond-zone-zero
+mode: guided
+current_phase: phase-16-complete
+requirements_version: 1.0
+gate_status: awaiting_user_confirmation
+dt_handoff: pending
+sdlc_release: pending
+final_acceptance: pending
+confirmed:
+  - Use the existing game setting in GAME_DESIGN.md; do not add finance gameplay.
+  - Complete implementation through phase 16 before waiting for further user changes.
+  - Make a playable version available after the beginner tutorial area is completed.
+  - Final gameplay results should include play duration and revival count.
+  - Skip the finance/reward interview portion; track gameplay statistics only.
+assumptions:
+  - E is the shared interact and hide key; Tab opens inventory; F toggles a collected flashlight; M opens the full map.
+open_questions:
+  - Await the user's next requested change; keep the game closed until requested.
+artifacts:
+  game_design: GAME_DESIGN.md
+  phase_01: docs/phase-01-project-audit.md
+  phase_02: docs/phase-02-player-control.md
+  phase_03: docs/phase-03-supermarket.md
+  phase_04: docs/phase-04-interaction-items.md
+  phase_05: docs/phase-05-hiding-map.md
+  phase_06: docs/phase-06-monster-san.md
+  phase_07: docs/phase-07-supplies-safe-rooms-save.md
+  phase_08: docs/phase-08-tutorial-tablet-controls.md
+  phase_09: docs/phase-09-npc-dialogue-math.md
+  phase_10: docs/phase-10-otherworld-sum-invariant.md
+  phase_11: docs/phase-11-supermarket-integration.md
+  phase_12: docs/phase-12-residential-dentist.md
+  phase_13: docs/phase-13-school-spider.md
+  phase_14: docs/phase-14-community-center.md
+  phase_15: docs/phase-15-central-ending.md
+  phase_16: docs/phase-16-integration.md
+  npc_dialogue_test: tests/npc_dialogue_smoke.gd
+  otherworld_lesson_test: tests/otherworld_lesson_smoke.gd
+  monster_san_test: tests/monster_san_smoke.gd
+  supply_safe_save_test: tests/supply_safe_save_smoke.gd
+  tutorial_tablet_test: tests/tutorial_tablet_smoke.gd
+  tutorial_flow_test: tests/tutorial_flow_smoke.gd
+  residential_test: tests/residential_phase_smoke.gd
+  residential_transition_test: tests/residential_transition_smoke.gd
+  school_test: tests/school_phase_smoke.gd
+  school_transition_test: tests/school_transition_smoke.gd
+  community_center_test: tests/community_center_phase_smoke.gd
+  central_final_test: tests/central_final_challenge_smoke.gd
+  civic_transition_test: tests/civic_zone_transition_smoke.gd
+required_tests:
+  - tests/player_controller_smoke.gd
+  - tests/interaction_inventory_smoke.gd
+  - tests/hiding_map_smoke.gd
+  - tests/monster_san_smoke.gd
+  - tests/supply_safe_save_smoke.gd
+  - tests/tutorial_tablet_smoke.gd
+  - tests/tutorial_flow_smoke.gd
+  - tests/npc_dialogue_smoke.gd
+  - tests/otherworld_lesson_smoke.gd
+  - tests/supermarket_scene_smoke.gd
+  - tests/tutorial_skip_button_smoke.gd
+  - tests/residential_phase_smoke.gd
+  - tests/residential_transition_smoke.gd
+  - tests/school_phase_smoke.gd
+  - tests/school_transition_smoke.gd
+  - tests/community_center_phase_smoke.gd
+  - tests/central_final_challenge_smoke.gd
+  - tests/civic_zone_transition_smoke.gd
+passed_tests:
+  - tests/player_controller_smoke.gd
+  - tests/interaction_inventory_smoke.gd
+  - tests/hiding_map_smoke.gd
+  - tests/monster_san_smoke.gd
+  - tests/supply_safe_save_smoke.gd
+  - tests/tutorial_tablet_smoke.gd
+  - tests/tutorial_flow_smoke.gd
+  - tests/npc_dialogue_smoke.gd
+  - tests/otherworld_lesson_smoke.gd
+  - tests/supermarket_scene_smoke.gd
+  - tests/tutorial_skip_button_smoke.gd
+  - tests/residential_phase_smoke.gd
+  - tests/residential_transition_smoke.gd
+  - tests/school_phase_smoke.gd
+  - tests/school_transition_smoke.gd
+  - tests/community_center_phase_smoke.gd
+  - tests/central_final_challenge_smoke.gd
+  - tests/civic_zone_transition_smoke.gd
+  - Main scene startup, headless, 3 frames
+failed_tests: []
+known_limitations:
+  - Safe-room ambient music and further narrative embellishment remain optional polish.
+  - School/spider presentation is procedural and awaits user visual review; the ambush escape is a short tutorial sequence.
+  - Save backup/error recovery has code coverage through validation paths but no dedicated fault-injection test.
+  - SAN panic currently uses visual tint only; abnormal audio effects remain to be integrated.
+  - Tablet controls were validated with simulated touch events; no physical tablet or Android export build has been tested.
+  - Shelf product and bottle-cap MultiMesh batching is in place; startup time has not been benchmarked on different computers.
+  - The new tutorial SAN demonstration and floating delta animation have smoke-test coverage but still need user visual review in the running game.
+

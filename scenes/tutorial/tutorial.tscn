@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/supermarket.tscn" id="1_market"]
+[ext_resource type="Script" path="res://scripts/tutorial/tutorial_director.gd" id="2_tutorial"]
+
+[node name="Tutorial" type="Node3D"]
+script = ExtResource("2_tutorial")
+
+[node name="Supermarket" parent="." instance=ExtResource("1_market")]
+tutorial_mode = true

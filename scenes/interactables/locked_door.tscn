@@ -1,0 +1,36 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/interactables/locked_door.gd" id="1_door"]
+
+[sub_resource type="BoxShape3D" id="AreaShape"]
+size = Vector3(0.5, 3.8, 2.5)
+
+[sub_resource type="BoxMesh" id="DoorMesh"]
+size = Vector3(0.18, 3.9, 2.62)
+
+[sub_resource type="BoxShape3D" id="BlockingShape"]
+size = Vector3(0.28, 3.9, 2.62)
+
+[node name="LockedDoor" type="Area3D"]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("1_door")
+
+[node name="InteractionShape" type="CollisionShape3D" parent="."]
+position = Vector3(0, 1.95, 0)
+shape = SubResource("AreaShape")
+
+[node name="DoorHinge" type="Node3D" parent="."]
+position = Vector3(0, 1.95, -1.31)
+
+[node name="DoorPanel" type="MeshInstance3D" parent="DoorHinge"]
+position = Vector3(0, 0, 1.31)
+mesh = SubResource("DoorMesh")
+
+[node name="DoorBody" type="StaticBody3D" parent="DoorHinge"]
+position = Vector3(0, 0, 1.31)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DoorHinge/DoorBody"]
+shape = SubResource("BlockingShape")

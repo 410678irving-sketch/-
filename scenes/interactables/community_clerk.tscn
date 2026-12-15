@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/interactables/community_clerk.gd" id="1_clerk"]
+
+[sub_resource type="BoxShape3D" id="ClerkInteractionShape"]
+size = Vector3(1.5, 2.5, 1.5)
+
+[node name="CommunityCenterClerk" type="Area3D"]
+script = ExtResource("1_clerk")
+
+[node name="InteractionShape" type="CollisionShape3D" parent="."]
+position = Vector3(0, 1.15, 0)
+shape = SubResource("ClerkInteractionShape")

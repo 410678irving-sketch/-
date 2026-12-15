@@ -1,0 +1,51 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/player/player_controller.gd" id="1_controller"]
+[ext_resource type="Script" path="res://scripts/player/player_inventory.gd" id="2_inventory"]
+[ext_resource type="Script" path="res://scripts/player/player_appearance.gd" id="3_appearance"]
+
+[sub_resource type="CapsuleShape3D" id="PlayerCollision"]
+radius = 0.34
+height = 1.8
+
+[sub_resource type="SphereShape3D" id="CameraProbe"]
+radius = 0.22
+
+[node name="Player" type="CharacterBody3D"]
+collision_layer = 2
+collision_mask = 1
+script = ExtResource("1_controller")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.9, 0)
+shape = SubResource("PlayerCollision")
+
+[node name="BodyVisual" type="Node3D" parent="."]
+position = Vector3(0, 0.86, 0)
+script = ExtResource("3_appearance")
+
+[node name="Inventory" type="Node" parent="."]
+script = ExtResource("2_inventory")
+
+[node name="CameraPivot" type="Node3D" parent="."]
+position = Vector3(0, 1.55, 0)
+rotation = Vector3(-0.12, 0, 0)
+
+[node name="SpringArm3D" type="SpringArm3D" parent="CameraPivot"]
+spring_length = 4.2
+margin = 0.12
+shape = SubResource("CameraProbe")
+collision_mask = 1
+exclude_parent = true
+
+[node name="Camera3D" type="Camera3D" parent="CameraPivot/SpringArm3D"]
+current = true
+
+[node name="Flashlight" type="SpotLight3D" parent="CameraPivot/SpringArm3D/Camera3D"]
+position = Vector3(0, 0, -0.18)
+visible = false
+light_color = Color(1, 0.93, 0.78, 1)
+light_energy = 2.2
+spot_range = 18.0
+spot_angle = 32.0
+shadow_enabled = true

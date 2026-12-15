@@ -1,0 +1,28 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/monsters/monster_ai.gd" id="1_ai"]
+
+[sub_resource type="CapsuleShape3D" id="MonsterBody"]
+radius = 0.34
+height = 1.95
+
+[sub_resource type="SphereShape3D" id="TouchArea"]
+radius = 0.74
+
+[node name="ThreeBeanMonster" type="CharacterBody3D"]
+collision_layer = 8
+collision_mask = 1
+script = ExtResource("1_ai")
+patrol_points = Array[Vector3]([Vector3(-4, 0, -9), Vector3(4, 0, -9), Vector3(4, 0, -6), Vector3(-4, 0, -6)])
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.98, 0)
+shape = SubResource("MonsterBody")
+
+[node name="DamageZone" type="Area3D" parent="."]
+collision_layer = 8
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DamageZone"]
+position = Vector3(0, 0.95, 0)
+shape = SubResource("TouchArea")

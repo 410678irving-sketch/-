@@ -1,0 +1,11 @@
+.git/
+.godot/
+*.tmp
+
+# Local development files
+.agents/
+*.log
+.env
+.env.*
+build/
+

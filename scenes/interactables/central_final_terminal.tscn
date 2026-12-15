@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/interactables/central_final_challenge.gd" id="1_challenge"]
+
+[sub_resource type="BoxShape3D" id="TerminalInteractionShape"]
+size = Vector3(2.5, 2.8, 2.0)
+
+[node name="CentralFinalChallengeTerminal" type="Area3D"]
+script = ExtResource("1_challenge")
+
+[node name="InteractionShape" type="CollisionShape3D" parent="."]
+position = Vector3(0, 1.3, 0)
+shape = SubResource("TerminalInteractionShape")

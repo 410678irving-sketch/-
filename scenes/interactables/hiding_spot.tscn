@@ -1,0 +1,55 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/interactables/hiding_spot.gd" id="1_hiding"]
+
+[sub_resource type="BoxShape3D" id="InteractionShape"]
+size = Vector3(1.25, 2.2, 1.1)
+
+[sub_resource type="BoxShape3D" id="BlockingShape"]
+size = Vector3(0.95, 2.1, 0.78)
+
+[sub_resource type="BoxMesh" id="LockerMesh"]
+size = Vector3(1.0, 2.15, 0.78)
+
+[sub_resource type="BoxMesh" id="LockerDoorMesh"]
+size = Vector3(0.88, 2.0, 0.055)
+
+[sub_resource type="BoxMesh" id="HandleMesh"]
+size = Vector3(0.045, 0.22, 0.07)
+
+[node name="HidingSpot" type="Area3D"]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("1_hiding")
+
+[node name="InteractionShape" type="CollisionShape3D" parent="."]
+position = Vector3(0, 1.05, 0)
+shape = SubResource("InteractionShape")
+
+[node name="Visuals" type="Node3D" parent="."]
+
+[node name="LockerBody" type="MeshInstance3D" parent="Visuals"]
+position = Vector3(0, 1.08, 0)
+mesh = SubResource("LockerMesh")
+
+[node name="LockerDoorPivot" type="Node3D" parent="Visuals"]
+position = Vector3(-0.44, 1.08, 0.42)
+
+[node name="LockerDoor" type="MeshInstance3D" parent="Visuals/LockerDoorPivot"]
+position = Vector3(0.44, 0, 0)
+mesh = SubResource("LockerDoorMesh")
+
+[node name="Handle" type="MeshInstance3D" parent="Visuals/LockerDoorPivot"]
+position = Vector3(0.76, 0, 0.05)
+mesh = SubResource("HandleMesh")
+
+[node name="Blocker" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Blocker"]
+position = Vector3(0, 1.05, 0)
+shape = SubResource("BlockingShape")
+
+[node name="ExitPoint" type="Marker3D" parent="."]
+position = Vector3(0, 0, 0.95)
