@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>GAS 連線測試</title>
+<body><h1>GAS 連線測試</h1><p>按一次會寫入一筆 TEST_WEB 測試紀錄。</p>
+<button id="test">傳送測試紀錄</button><pre id="result">尚未測試</pre>
+<script>
+const endpoint = "https://script.google.com/macros/s/AKfycbz4yKwBz17CGFmyTCCGy2urURS-6WGsB0N4RVanyInpoRY6aZVx8zsyXYA4GtpVvBFM/exec";
+document.querySelector('#test').onclick = async function () {
+  this.disabled = true;
+  const out = document.querySelector('#result');
+  out.textContent = '測試中…';
+  const record = {schema_version:1, run_id:crypto.randomUUID().replaceAll('-',''),
+    player_code:'TEST_WEB',game_version:'web-test',duration_seconds:120,revival_count:2,scaffold_uses:3};
+  try {
+    const response = await fetch(endpoint, {method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(record)});
+    const body = await response.json();
+    out.textContent = JSON.stringify({http:response.status,redirected:response.redirected,...body},null,2);
+  } catch (e) { out.textContent = '讀取回應失敗：' + e.message + '。請先查看試算表是否已寫入，避免重複測試。'; }
+  finally { this.disabled = false; }
+};
+</script></body></html>
