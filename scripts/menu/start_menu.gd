@@ -77,6 +77,11 @@ func _ready() -> void:
 	start.add_theme_stylebox_override("normal", button_style)
 	start.pressed.connect(_start)
 	layout.add_child(start)
+	if OS.has_feature("web") and JavaScriptBridge.eval("new URLSearchParams(window.location.search).get('gas_test')") == "1":
+		var test_button := Button.new()
+		test_button.text = "測試通關上傳"
+		test_button.pressed.connect(_test_upload)
+		layout.add_child(test_button)
 	code_input.grab_focus()
 
 func _start() -> void:
@@ -107,3 +112,19 @@ func _draw() -> void:
 		draw_line(Vector2(x, 0), Vector2(x + size.y * 0.42, size.y), grid_color, 1.0)
 	for y in range(0, int(size.y), 72):
 		draw_line(Vector2(0, y), Vector2(size.x, y), grid_color, 1.0)
+
+func _test_upload() -> void:
+	var session := get_node("/root/GameSession") as GameSessionState
+	var saves := get_node("/root/SaveSystem") as GameSaveSystem
+	var telemetry := get_node("/root/GameTelemetry")
+	session.start_new_session("TEST_GAME_WEB")
+	session.elapsed_seconds = 120.0
+	session.scaffold_uses = 3
+	saves.revival_count = 2
+	session.finish_run()
+	if not telemetry.is_connected("upload_status_changed", _test_upload_status):
+		telemetry.connect("upload_status_changed", _test_upload_status)
+	telemetry.call("queue_completed_run", session, saves)
+
+func _test_upload_status(_id: String, status: String) -> void:
+	message.text = "測試上傳：" + status
