@@ -1,10 +1,14 @@
 extends Control
 
+const MENU_FONT := preload("res://assets/fonts/NotoSansTC.ttf")
 const GAME_SCENE := "res://scenes/tutorial/tutorial.tscn"
 var code_input: LineEdit
 var message: Label
 
 func _ready() -> void:
+	var menu_theme := Theme.new()
+	menu_theme.default_font = MENU_FONT
+	theme = menu_theme
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	# Keep menu time out of the play-time record.
 	(get_node("/root/GameSession") as GameSessionState).finished = true

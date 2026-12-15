@@ -35,10 +35,11 @@ jobs:
           godot="$RUNNER_TEMP/godot/Godot_v4.7.2-stable_linux.x86_64"
           "$godot" --headless --editor --path . --import
           mkdir -p build/web
-          "$godot" --headless --path . --export-release Web build/web/index.html
+          "$godot" --headless --path . --export-release Web "build/web/game-${GITHUB_SHA}.html"
+          cp "build/web/game-${GITHUB_SHA}.html" build/web/index.html
           test -s build/web/index.html
-          test -s build/web/index.wasm
-          test -s build/web/index.pck
+          test -s "build/web/game-${GITHUB_SHA}.wasm"
+          test -s "build/web/game-${GITHUB_SHA}.pck"
           touch build/web/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
