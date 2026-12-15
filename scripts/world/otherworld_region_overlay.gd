@@ -511,13 +511,18 @@ func _build_roaming_monsters() -> void:
 		monster.start_dormant = true
 		var offset: Vector3 = offsets[index]
 		monster.position = street_anchor + offset
-		var side := -1.0 if index == 1 else 1.0
-		monster.patrol_points = [monster.global_position, monster.global_position + Vector3(6.0 * side, 0.0, 0.0), monster.global_position + Vector3(6.0 * side, 0.0, 9.0), monster.global_position + Vector3(0.0, 0.0, 9.0)]
 		monster.detection_range = 15.0
+		# Scale the body and its contact area together.
+		monster.scale = Vector3.ONE * 2.0
+		if monster is SpiderMonster:
+			monster.position.y = 0.8
 		add_child(monster)
-		for child in monster.get_children():
-			if child is Node3D and String(child.name).ends_with("Visuals"):
-				(child as Node3D).scale *= 2.0
+		if monster is SpiderMonster:
+			monster.full_3d_movement = false
+		var side := -1.0 if index == 1 else 1.0
+		var origin := monster.global_position
+		monster.patrol_points = [origin, origin + Vector3(6.0 * side, 0.0, 0.0), origin + Vector3(6.0 * side, 0.0, 9.0), origin + Vector3(0.0, 0.0, 9.0)]
+		monster.add_otherworld_presence()
 		roaming_monsters.append(monster)
 	_build_street_crawl_shelters()
 
@@ -611,6 +616,7 @@ func _activate_monsters() -> void:
 		else:
 			monster.set_physics_process(true)
 			monster.set_process(true)
+		monster.visible = true
 
 func _build_ui() -> void:
 	hud = CanvasLayer.new()

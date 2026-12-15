@@ -108,6 +108,10 @@ func _cleanup_bark_bubble() -> void:
 		bark_label.queue_free()
 
 func _physics_process(delta: float) -> void:
+	# Hidden or dormant monsters must never move or damage the player.
+	if start_dormant or not is_visible_in_tree():
+		velocity = Vector3.ZERO
+		return
 	if player == null or not is_instance_valid(player):
 		player = get_tree().get_first_node_in_group("player") as CharacterBody3D
 		return
@@ -176,8 +180,39 @@ func _physics_process(delta: float) -> void:
 	elif velocity.y < 0.0:
 		velocity.y = 0.0
 	move_and_slide()
-	if player and damage_zone.overlaps_body(player):
+	if player and damage_zone.overlaps_body(player) and _can_apply_contact():
 		player.call("receive_monster_contact", touch_damage)
+
+func _can_apply_contact() -> bool:
+	if start_dormant or not is_visible_in_tree() or not is_instance_valid(player):
+		return false
+	# The animated model must be present and visible as well as the physics body.
+	var has_visible_model := false
+	for child in get_children():
+		if child is Node3D and String(child.name).ends_with("Visuals") and (child as Node3D).is_visible_in_tree():
+			has_visible_model = true
+			break
+	if not has_visible_model:
+		return false
+	# A touch sphere can extend through a wall. Block damage through solid scenery.
+	var contact_origin := damage_zone.global_position
+	var target := player.global_position + Vector3.UP * 0.9
+	var query := PhysicsRayQueryParameters3D.create(contact_origin, target, 1)
+	query.exclude = [get_rid(), player.get_rid()]
+	return get_world_3d().direct_space_state.intersect_ray(query).is_empty()
+
+func add_otherworld_presence() -> void:
+	# A restrained local glow makes the creature readable in the red fog.
+	if has_node("OtherworldPresence"):
+		return
+	var light := OmniLight3D.new()
+	light.name = "OtherworldPresence"
+	light.position = Vector3(0.0, 0.9, 0.0)
+	light.light_color = Color("d77b60")
+	light.light_energy = 0.5
+	light.omni_range = 3.0
+	light.shadow_enabled = false
+	add_child(light)
 
 func _update_patrol(delta: float) -> void:
 	if patrol_points.is_empty():

@@ -25,6 +25,7 @@ func activate_warehouse_hunt() -> void:
 func _build_creature_visuals() -> void:
 	var visuals := Node3D.new()
 	visuals.name = "CockroachCreatureVisuals"
+	visuals.position.y = 0.3
 	add_child(visuals)
 	var shell := _bug_material(Color("39271e"), 0.56, 0.28)
 	var wing := _bug_material(Color("584033"), 0.42, 0.34)

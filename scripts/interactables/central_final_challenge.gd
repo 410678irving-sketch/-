@@ -224,11 +224,12 @@ func _spawn_batch(limit: int) -> void:
 		monster.position = at
 		monster.scale = Vector3.ONE * 2.0
 		arena.add_child(monster)
+		monster.add_otherworld_presence()
 		# These species normally wait for an ambush trigger in their home region.
 		if monster.has_method("activate_ambush"):
 			monster.call("activate_ambush")
 			monster.full_3d_movement = false
-			monster.position.y = 0.6
+			monster.position.y = 0.8
 		elif monster.has_method("activate_warehouse_hunt"):
 			monster.call("activate_warehouse_hunt")
 		spawned_count += 1

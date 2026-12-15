@@ -23,6 +23,7 @@ func activate_ambush() -> void:
 func _build_creature_visuals() -> void:
 	var visuals := Node3D.new()
 	visuals.name = "SpiderCreatureVisuals"
+	visuals.position.y = 0.35
 	visuals.scale = Vector3(0.92, 0.9, 0.92)
 	add_child(visuals)
 	var shell := _spider_material(Color("111820"), 0.26)

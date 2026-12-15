@@ -24,6 +24,7 @@ const INTERACTION_CUTSCENE_SCRIPT := preload("res://scripts/ui/interaction_cutsc
 const NPC_DIALOGUE_SCRIPT := preload("res://scripts/ui/npc_dialogue_panel.gd")
 const CITY_NPC_DIALOGUE_SCRIPT := preload("res://scripts/ui/city_npc_bubble.gd")
 const INVENTORY_PICKUP_SCENE := preload("res://scenes/items/inventory_pickup.tscn")
+const FLASHLIGHT_MIST_SHADER := preload("res://scripts/player/flashlight_mist.gdshader")
 
 @onready var body_collision: CollisionShape3D = $CollisionShape3D
 @onready var body_visual: Node3D = $BodyVisual
@@ -97,6 +98,7 @@ func _ready() -> void:
 	san_manager = get_node("/root/SANManager") as SanManager
 	last_san_value = san_manager.current_san
 	_setup_input_actions()
+	_build_flashlight_mist()
 	_build_hud()
 	_build_mission_hud()
 	map_state.map_changed.connect(_refresh_mission_hud)
@@ -112,6 +114,28 @@ func _ready() -> void:
 	_refresh_inventory()
 	get_node("/root/SaveSystem").call("register_initial_checkpoint", self)
 	_update_san_hud(san_manager.current_san, SanManager.MAX_SAN, san_manager.get_state_name())
+
+func _build_flashlight_mist() -> void:
+	# Soft light scattering remains available in the web-compatible renderer.
+	flashlight.light_volumetric_fog_energy = 1.5
+	var beam := MeshInstance3D.new()
+	beam.name = "MistLightScattering"
+	var cone := CylinderMesh.new()
+	cone.top_radius = 0.025
+	cone.bottom_radius = 5.8
+	cone.height = 10.0
+	cone.radial_segments = 40
+	cone.rings = 4
+	cone.cap_top = false
+	cone.cap_bottom = false
+	beam.mesh = cone
+	beam.rotation.x = PI * 0.5
+	beam.position.z = -5.0
+	beam.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var material := ShaderMaterial.new()
+	material.shader = FLASHLIGHT_MIST_SHADER
+	beam.material_override = material
+	flashlight.add_child(beam)
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_APPLICATION_FOCUS_OUT or what == NOTIFICATION_APPLICATION_FOCUS_IN:
