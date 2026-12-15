@@ -1,0 +1,43 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="等式之外：零號封鎖區"
+config/version="1.0.0"
+run/main_scene="res://scenes/menu/start_menu.tscn"
+config/features=PackedStringArray("4.7")
+
+[autoload]
+
+WorldMap="*res://scripts/map/world_map_state.gd"
+SANManager="*res://scripts/san/san_manager.gd"
+GameSession="*res://scripts/session/game_session.gd"
+SaveSystem="*res://scripts/saving/save_system.gd"
+PauseMenu="*res://scripts/ui/pause_menu.gd"
+GameTelemetry="*res://scripts/session/game_telemetry.gd"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=800
+window/size/window_width_override=1280
+window/size/window_height_override=800
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+
+[gui]
+
+theme/default_font_multichannel_signed_distance_field=true
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
